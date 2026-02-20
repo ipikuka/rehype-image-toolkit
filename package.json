@@ -3,9 +3,9 @@
   "version": "1.0.5",
   "description": "Rehype plugin to enhance markdown image syntax `![]()` and MDX media elements (`img`, `audio`, `video`) by styling and adding attributes, wrapping with figure and adding captions, auto-linking to originals, converting images to video/audio based on the file extension",
   "type": "module",
-  "exports": "./dist/esm/index.js",
-  "main": "./dist/esm/index.js",
-  "types": "./dist/esm/index.d.ts",
+  "exports": "./dist/index.js",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "scripts": {
     "build": "rimraf dist && tsc --build && type-coverage",
     "format": "npm run prettier && npm run lint",
