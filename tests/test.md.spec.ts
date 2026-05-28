@@ -5,7 +5,7 @@ import * as prettier from "prettier";
 import { processMd, processMdRawFirst, processMdThird } from "./util/index.js";
 
 // TODO sync with the test for mdx
-describe("reyhpe-image-hack, with markdown sources", () => {
+describe("reyhpe-image-toolkit, with markdown sources", () => {
   // ******************************************
   it("handle basic images and transformation to videos/audio", async () => {
     const input = dedent`

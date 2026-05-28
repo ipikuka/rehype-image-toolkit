@@ -5,7 +5,7 @@ import * as utils from "./util/reference.js";
 
 // This test file is designed for getting result of remark/rehype parse without plugin
 
-describe("reyhpe-image-hack from html source", () => {
+describe("reyhpe-image-toolkit from html source", () => {
   // *************************************
   it("process html input, 3 different way of image tag result the same", async () => {
     const input = dedent`
@@ -46,7 +46,7 @@ describe("reyhpe-image-hack from html source", () => {
   });
 });
 
-describe("reyhpe-image-hack from markdown source, no rehype-raw", () => {
+describe("reyhpe-image-toolkit from markdown source, no rehype-raw", () => {
   // *************************************
   it("process markdown input, first markdown image, then html image, no empty line", async () => {
     const input = dedent`
@@ -138,7 +138,7 @@ describe("reyhpe-image-hack from markdown source, no rehype-raw", () => {
   });
 });
 
-describe("reyhpe-image-hack from markdown source, with rehype-raw", () => {
+describe("reyhpe-image-toolkit from markdown source, with rehype-raw", () => {
   // *************************************
   it("process markdown input, first markdown image, then html image, no empty line", async () => {
     const input = dedent`
@@ -349,7 +349,7 @@ describe("reyhpe-image-hack from markdown source, with rehype-raw", () => {
   });
 });
 
-describe("reyhpe-image-hack, example in the README", () => {
+describe("reyhpe-image-toolkit, example in the README", () => {
   // ******************************************
   it("example in the README, without plugin", async () => {
     const input = dedent`

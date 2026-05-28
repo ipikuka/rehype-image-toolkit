@@ -4,7 +4,7 @@ import * as prettier from "prettier";
 
 import { processHtml } from "./util/index.js";
 
-describe("reyhpe-image-hack, with html sources", () => {
+describe("reyhpe-image-toolkit, with html sources", () => {
   // *************************************
   it("process html input, preserve basic html <img>, <video>, and <audio>", async () => {
     const input = dedent`

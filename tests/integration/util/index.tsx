@@ -7,9 +7,9 @@ import remarkFlexibleParagraphs from "remark-flexible-paragraphs";
 // for typing in MDXComponents
 import React from "react";
 
-import plugin, { type ImageToolkitOptions } from "../../src/index.js";
+import plugin, { type ImageToolkitOptions } from "../../../src/index.js";
 
-export const processMdx = async (
+export const process = async (
   input: VFileCompatible,
   format: "md" | "mdx",
   options?: ImageToolkitOptions,
@@ -33,7 +33,7 @@ export const processMdx = async (
   return ReactDOMServer.renderToStaticMarkup(content);
 };
 
-export const processMdxRaw = async (
+export const processRaw = async (
   input: VFileCompatible,
   format: "md" | "mdx",
   options?: ImageToolkitOptions,

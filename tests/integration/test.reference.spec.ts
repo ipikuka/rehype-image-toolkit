@@ -1,11 +1,11 @@
 import { describe, it, expect } from "vitest";
 import dedent from "dedent";
 
-import * as utils from "./util/reference.mdx.js";
+import * as utils from "./util/reference.js";
 
 // This test file is designed for getting result of mdx parse without plugin
 
-describe("reyhpe-image-hack from MDX source, format mdx", () => {
+describe("reyhpe-image-toolkit from MDX source, format mdx", () => {
   // *************************************
   it("process MDX input, first markdown image, then html image, no empty line", async () => {
     const input = dedent`
@@ -117,7 +117,7 @@ describe("reyhpe-image-hack from MDX source, format mdx", () => {
   });
 });
 
-describe("reyhpe-image-hack from MDX source, format md", () => {
+describe("reyhpe-image-toolkit from MDX source, format md", () => {
   // *************************************
   it("process MDX input, first markdown image, then html image, no empty line", async () => {
     const input = dedent`
@@ -216,7 +216,7 @@ describe("reyhpe-image-hack from MDX source, format md", () => {
   });
 });
 
-describe("reyhpe-image-hack from MDX source, format md, with rehype-raw", () => {
+describe("reyhpe-image-toolkit from MDX source, format md, with rehype-raw", () => {
   // *************************************
   it("process MDX input, first markdown image, then html image, no empty line", async () => {
     const input = dedent`

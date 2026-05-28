@@ -2,9 +2,9 @@ import { describe, it, expect } from "vitest";
 import dedent from "dedent";
 import * as prettier from "prettier";
 
-import { processMdx } from "./util/index.mdx.js";
+import { process } from "./util/index.js";
 
-describe("reyhpe-image-hack, with markdown sources", () => {
+describe("reyhpe-image-toolkit, with markdown sources", () => {
   // ******************************************
   it("handle basic images and transformation to videos/audio", async () => {
     const input = dedent`
@@ -21,7 +21,7 @@ describe("reyhpe-image-hack, with markdown sources", () => {
       ![](invalid)
     `;
 
-    const html = await processMdx(input, "mdx");
+    const html = await process(input, "mdx");
 
     expect(html).toMatchInlineSnapshot(`
       "<p><img src="" alt=""/></p>
@@ -42,7 +42,7 @@ describe("reyhpe-image-hack, with markdown sources", () => {
       [reference-audio]: audio.mp3 "> autoplay"
     `;
 
-    const html = await processMdx(input, "mdx");
+    const html = await process(input, "mdx");
 
     expect(await prettier.format(html, { parser: "html" })).toMatchInlineSnapshot(`
       "<p>
@@ -66,7 +66,7 @@ describe("reyhpe-image-hack, with markdown sources", () => {
       You see the video and sound below. ![](video.mp4)![](audio.mp3) Both video and audio tell the truth.
     `;
 
-    const html = await processMdx(input, "mdx");
+    const html = await process(input, "mdx");
 
     expect(html).toMatchInlineSnapshot(`
       "<p>See the figure below.</p>
@@ -93,7 +93,7 @@ describe("reyhpe-image-hack, with markdown sources", () => {
       ![~](audio.mp3)
     `;
 
-    const html = await processMdx(input, "mdx");
+    const html = await process(input, "mdx");
 
     expect(html).toMatchInlineSnapshot(`
       "<img src="image.png" alt=""/>
@@ -122,7 +122,7 @@ describe("reyhpe-image-hack, with markdown sources", () => {
       <p><a href="#"><audio src="audio.mp3" alt="~"/></a></p>
     `;
 
-    const html = await processMdx(input, "mdx");
+    const html = await process(input, "mdx");
 
     expect(html).toMatchInlineSnapshot(`
       "<img src="image.png" alt=""/>
@@ -153,7 +153,7 @@ describe("reyhpe-image-hack, with markdown sources", () => {
       <p><a href="#"><audio src="audio.mp3"/></a></p>
     `;
 
-    const html = await processMdx(input, "mdx");
+    const html = await process(input, "mdx");
 
     expect(html).toMatchInlineSnapshot(`
       "<video><source src="video.mp4" type="video/mp4"/></video>
@@ -185,7 +185,7 @@ describe("reyhpe-image-hack, with markdown sources", () => {
       [![hello](image.png)](http://example.com)
     `;
 
-    const html = await processMdx(input, "mdx", { implicitFigure: true });
+    const html = await process(input, "mdx", { implicitFigure: true });
 
     expect(await prettier.format(html, { parser: "html" })).toMatchInlineSnapshot(`
       "<img src="image.png" alt="hello" />
@@ -246,7 +246,7 @@ describe("reyhpe-image-hack, with markdown sources", () => {
       <p><a href="http://example.com"><img src="(image.png)" alt="hello"/></a></p>
     `;
 
-    const html = await processMdx(input, "mdx", { implicitFigure: true });
+    const html = await process(input, "mdx", { implicitFigure: true });
 
     expect(await prettier.format(html, { parser: "html" })).toMatchInlineSnapshot(`
       "<img src="image.png" alt="hello" />
@@ -301,7 +301,7 @@ describe("reyhpe-image-hack, with markdown sources", () => {
       ![figcap:Hello](image.png)
     `;
 
-    const html = await processMdx(input, "mdx");
+    const html = await process(input, "mdx");
 
     expect(await prettier.format(html, { parser: "html" })).toMatchInlineSnapshot(`
       "<figure><img src="image.png" alt="Hello" /></figure>
@@ -335,7 +335,7 @@ describe("reyhpe-image-hack, with markdown sources", () => {
       ![figcap:Hello](image.png)
     `;
 
-    const html = await processMdx(input, "mdx", { figureCaptionPosition: "above" });
+    const html = await process(input, "mdx", { figureCaptionPosition: "above" });
 
     expect(await prettier.format(html, { parser: "html" })).toMatchInlineSnapshot(`
       "<figure><img src="image.png" alt="Hello" /></figure>
@@ -367,7 +367,7 @@ describe("reyhpe-image-hack, with markdown sources", () => {
       ![figcap:Hello](video.mp4)
     `;
 
-    const html = await processMdx(input, "mdx");
+    const html = await process(input, "mdx");
 
     expect(await prettier.format(html, { parser: "html" })).toMatchInlineSnapshot(`
       "<figure>
@@ -401,7 +401,7 @@ describe("reyhpe-image-hack, with markdown sources", () => {
       ![figcap:Hello](audio.mp3)
     `;
 
-    const html = await processMdx(input, "mdx");
+    const html = await process(input, "mdx");
 
     expect(await prettier.format(html, { parser: "html" })).toMatchInlineSnapshot(`
       "<figure>
@@ -433,7 +433,7 @@ describe("reyhpe-image-hack, with markdown sources", () => {
       Here is the audio ![alt will be disregarded](audio.mp3 "title")
     `;
 
-    const html = await processMdx(input, "mdx");
+    const html = await process(input, "mdx");
 
     expect(await prettier.format(html, { parser: "html" })).toMatchInlineSnapshot(`
       "<p>Here is the video</p>
@@ -461,7 +461,7 @@ describe("reyhpe-image-hack, with markdown sources", () => {
       Here is the audio ![^Caption of the audio](audio.mp3 "title")
     `;
 
-    const html = await processMdx(input, "mdx");
+    const html = await process(input, "mdx");
 
     expect(await prettier.format(html, { parser: "html" })).toMatchInlineSnapshot(`
       "<p>Here is the image</p>
@@ -502,7 +502,7 @@ describe("reyhpe-image-hack, with markdown sources", () => {
       Hi ![](audio.mp3 "title") text
     `;
 
-    const html = await processMdx(input, "mdx");
+    const html = await process(input, "mdx");
 
     expect(await prettier.format(html, { parser: "html" })).toMatchInlineSnapshot(`
       "<p>Hi <img src="image.png" alt="" title="title" /> text</p>
@@ -536,7 +536,7 @@ describe("reyhpe-image-hack, with markdown sources", () => {
       Hi ![^Caption of the audio](audio.mp3 "title") text
     `;
 
-    const html = await processMdx(input, "mdx");
+    const html = await process(input, "mdx");
 
     expect(await prettier.format(html, { parser: "html" })).toMatchInlineSnapshot(`
       "<p>Hi</p>
@@ -581,7 +581,7 @@ describe("reyhpe-image-hack, with markdown sources", () => {
       <audio src="audio.mp3"></audio>
     `;
 
-    const html = await processMdx(input, "mdx");
+    const html = await process(input, "mdx");
 
     expect(await prettier.format(html, { parser: "html" })).toMatchInlineSnapshot(`
       "<img alt="Image Alt" src="image.png" />
@@ -607,7 +607,7 @@ describe("reyhpe-image-hack, with markdown sources", () => {
       <audio src="audio.mp3"></audio>
     `;
 
-    const html = await processMdx(input, "mdx");
+    const html = await process(input, "mdx");
 
     expect(await prettier.format(html, { parser: "html" })).toMatchInlineSnapshot(`
       "<img alt="Image Alt" src="image.png" />
@@ -631,7 +631,7 @@ describe("reyhpe-image-hack, with markdown sources", () => {
       <audio alt="^Audio Caption" src="audio.mp3"></audio>
     `;
 
-    const html = await processMdx(input, "mdx");
+    const html = await process(input, "mdx");
 
     expect(await prettier.format(html, { parser: "html" })).toMatchInlineSnapshot(`
       "<figure>
@@ -666,7 +666,7 @@ describe("reyhpe-image-hack, with markdown sources", () => {
       <audio alt="^Audio Caption" src="audio.mp3"></audio>
     `;
 
-    const html = await processMdx(input, "mdx");
+    const html = await process(input, "mdx");
 
     expect(await prettier.format(html, { parser: "html" })).toMatchInlineSnapshot(`
       "<figure>
@@ -701,7 +701,7 @@ describe("reyhpe-image-hack, with markdown sources", () => {
       <audio alt="^^" src="audio.mp3"></audio>
     `;
 
-    const html = await processMdx(input, "mdx");
+    const html = await process(input, "mdx");
 
     expect(await prettier.format(html, { parser: "html" })).toMatchInlineSnapshot(`
       "<figure><img alt="" src="image.png" /></figure>
@@ -727,7 +727,7 @@ describe("reyhpe-image-hack, with markdown sources", () => {
       > Here is the audio. ![^Audio Caption](audio.mp3)
     `;
 
-    const html = await processMdx(input, "mdx", {
+    const html = await process(input, "mdx", {
       addControlsForVideos: true,
       addControlsForAudio: true,
     });
@@ -775,7 +775,7 @@ describe("reyhpe-image-hack, with markdown sources", () => {
       > Here is the audio. <img src="audio.mp3" alt="^Audio Caption"/>
     `;
 
-    const html = await processMdx(input, "mdx", {
+    const html = await process(input, "mdx", {
       addControlsForVideos: true,
       addControlsForAudio: true,
       figureCaptionPosition: "above",
@@ -824,7 +824,7 @@ describe("reyhpe-image-hack, with markdown sources", () => {
       > Here is the audio. <audio alt="^Audio Caption" src="audio.mp3"/>
     `;
 
-    const html = await processMdx(input, "mdx");
+    const html = await process(input, "mdx");
 
     expect(await prettier.format(html, { parser: "html" })).toMatchInlineSnapshot(`
       "<blockquote>
@@ -869,7 +869,7 @@ describe("reyhpe-image-hack, with markdown sources", () => {
       ![alt](audio.mp3 "title > #audio-id .audio-class autoplay")
     `;
 
-    const html = await processMdx(input, "mdx");
+    const html = await process(input, "mdx");
 
     expect(await prettier.format(html, { parser: "html" })).toMatchInlineSnapshot(`
       "<p>
@@ -905,7 +905,7 @@ describe("reyhpe-image-hack, with markdown sources", () => {
       ![alt](image.png "title > 50%x3rem")
     `;
 
-    const html = await processMdx(input, "mdx");
+    const html = await process(input, "mdx");
 
     expect(await prettier.format(html, { parser: "html" })).toMatchInlineSnapshot(`
       "<p>
@@ -947,7 +947,7 @@ describe("reyhpe-image-hack, with markdown sources", () => {
       ![](video.mp4 "> autoplay loop style=max-width:500px 70%x controls")
     `;
 
-    const html = await processMdx(input, "mdx");
+    const html = await process(input, "mdx");
 
     expect(await prettier.format(html, { parser: "html" })).toMatchInlineSnapshot(`
       "<video title="title" width="400" height="300" muted="" poster="image.png">
@@ -987,7 +987,7 @@ describe("reyhpe-image-hack, with markdown sources", () => {
       <audio src="image.png" className="ex1 ex2" title="title > .new"/>
     `;
 
-    const html = await processMdx(input, "mdx");
+    const html = await process(input, "mdx");
 
     expect(await prettier.format(html, { parser: "html" })).toMatchInlineSnapshot(`
       "<img
@@ -1026,7 +1026,7 @@ describe("reyhpe-image-hack, with markdown sources", () => {
       [![](audio.mp3)](https://example.com)
     `;
 
-    const html = await processMdx(input, "mdx");
+    const html = await process(input, "mdx");
 
     expect(await prettier.format(html, { parser: "html" })).toMatchInlineSnapshot(`
       "<p>
@@ -1058,7 +1058,7 @@ describe("reyhpe-image-hack, with markdown sources", () => {
       [![^^](audio.mp3)](https://example.com)
     `;
 
-    const html = await processMdx(input, "mdx");
+    const html = await process(input, "mdx");
 
     expect(await prettier.format(html, { parser: "html" })).toMatchInlineSnapshot(`
       "<a href="https://example.com"
@@ -1092,7 +1092,7 @@ describe("reyhpe-image-hack, with markdown sources", () => {
       ![^caption]([image.png])
     `;
 
-    const html = await processMdx(input, "mdx");
+    const html = await process(input, "mdx");
 
     expect(await prettier.format(html, { parser: "html" })).toMatchInlineSnapshot(`
       "<p>
@@ -1127,7 +1127,7 @@ describe("reyhpe-image-hack, with markdown sources", () => {
       ![^caption]((image.png))
     `;
 
-    const html = await processMdx(input, "mdx");
+    const html = await process(input, "mdx");
 
     expect(await prettier.format(html, { parser: "html" })).toMatchInlineSnapshot(`
       "<p>
@@ -1156,7 +1156,7 @@ describe("reyhpe-image-hack, with markdown sources", () => {
       [![alt]([image.png])](https://example.com)
     `;
 
-    const html = await processMdx(input, "mdx");
+    const html = await process(input, "mdx");
 
     expect(await prettier.format(html, { parser: "html" })).toMatchInlineSnapshot(`
       "<p>
@@ -1178,7 +1178,7 @@ describe("reyhpe-image-hack, with markdown sources", () => {
       Hi [![^alt]([image.png])](https://example.com) text
     `;
 
-    const html = await processMdx(input, "mdx");
+    const html = await process(input, "mdx");
 
     expect(await prettier.format(html, { parser: "html" })).toMatchInlineSnapshot(`
       "<p>Hi</p>
@@ -1219,7 +1219,7 @@ describe("reyhpe-image-hack, with markdown sources", () => {
       [![figcap:alt]([image.png])](https://example.com)
     `;
 
-    const html = await processMdx(input, "mdx");
+    const html = await process(input, "mdx");
 
     expect(await prettier.format(html, { parser: "html" })).toMatchInlineSnapshot(`
       "<a href="https://example.com"
@@ -1263,7 +1263,7 @@ describe("reyhpe-image-hack, with markdown sources", () => {
       ![^^]((audio.mp3))
     `;
 
-    const html = await processMdx(input, "mdx");
+    const html = await process(input, "mdx");
 
     expect(await prettier.format(html, { parser: "html" })).toMatchInlineSnapshot(`
       "<video><source src="video.mp4" type="video/mp4" /></video>
@@ -1297,7 +1297,7 @@ describe("reyhpe-image-hack, with markdown sources", () => {
       [![]([image.png]) ![]([video.mp4]) ![]([video.mp3])](www.example.com)
     `;
 
-    const html = await processMdx(input, "mdx");
+    const html = await process(input, "mdx");
 
     expect(await prettier.format(html, { parser: "html" })).toMatchInlineSnapshot(`
       "<a href="www.example.com"
@@ -1340,7 +1340,7 @@ describe("reyhpe-image-hack, with markdown sources", () => {
     ![^Hello]([../image.jpeg])
   `;
 
-    const html = await processMdx(input, "mdx");
+    const html = await process(input, "mdx");
 
     expect(await prettier.format(html, { parser: "html" })).toMatchInlineSnapshot(`
       "<p><img src="../image.jpeg" alt="" /></p>
@@ -1366,7 +1366,7 @@ describe("reyhpe-image-hack, with markdown sources", () => {
     `;
 
     const html = String(
-      await processMdx(input, "mdx", { explicitAutolink: false, explicitFigure: false }),
+      await process(input, "mdx", { explicitAutolink: false, explicitFigure: false }),
     );
 
     expect(html).toMatchInlineSnapshot(`
@@ -1391,7 +1391,7 @@ describe("reyhpe-image-hack, with markdown sources", () => {
       **![^](image.png)**
     `;
 
-    const html = await processMdx(input, "mdx");
+    const html = await process(input, "mdx");
 
     expect(html).toMatchInlineSnapshot(`
       "<ul>
@@ -1420,7 +1420,7 @@ describe("reyhpe-image-hack, with markdown sources", () => {
       ~|> center ![alt](video.mp4 ">.center") center
     `;
 
-    const html = await processMdx(input, "mdx");
+    const html = await process(input, "mdx");
 
     expect(html).toMatchInlineSnapshot(`
       "<p><img src="image.png" alt="alt" width="180" height="40"/></p>
@@ -1446,7 +1446,7 @@ describe("reyhpe-image-hack, with markdown sources", () => {
       It adds attributes. ![](video.mp4 "title > 640x480 autoplay")
     `;
 
-    const html = await processMdx(input, "mdx");
+    const html = await process(input, "mdx");
 
     expect(await prettier.format(html, { parser: "html" })).toMatchInlineSnapshot(`
       "<p>It ensures adding videos/audio using image syntax.</p>

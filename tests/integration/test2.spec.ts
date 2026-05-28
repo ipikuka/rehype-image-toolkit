@@ -2,9 +2,9 @@ import { describe, it, expect } from "vitest";
 import dedent from "dedent";
 // import * as prettier from "prettier";
 
-import { processMdx, processMdxRaw } from "./util/index.mdx.js";
+import { process, processRaw } from "./util/index.js";
 
-describe("reyhpe-image-hack, with MDX sources", () => {
+describe("reyhpe-image-toolkit, with MDX sources", () => {
   // ******************************************
   it("Basic MDX source", async () => {
     const input = dedent`
@@ -21,8 +21,8 @@ describe("reyhpe-image-hack, with MDX sources", () => {
       <img src="image.png" alt=""/>"
     `;
 
-    expect(await processMdxRaw(input, "md")).toMatchInlineSnapshot(output);
-    expect(await processMdx(input, "mdx")).toMatchInlineSnapshot(output);
+    expect(await processRaw(input, "md")).toMatchInlineSnapshot(output);
+    expect(await process(input, "mdx")).toMatchInlineSnapshot(output);
   });
 
   // ******************************************
@@ -38,8 +38,8 @@ describe("reyhpe-image-hack, with MDX sources", () => {
       <img src="image.png" alt=""/>"
     `;
 
-    expect(await processMdxRaw(input, "md")).toMatchInlineSnapshot(output);
-    expect(await processMdx(input, "mdx")).toMatchInlineSnapshot(output);
+    expect(await processRaw(input, "md")).toMatchInlineSnapshot(output);
+    expect(await process(input, "mdx")).toMatchInlineSnapshot(output);
   });
 
   // ******************************************
@@ -73,8 +73,8 @@ describe("reyhpe-image-hack, with MDX sources", () => {
       <p>handle <a href="image.png" target="_blank"><img src="image.png" alt=""/></a> <a href="image.png" target="_blank"><img src="image.png" alt=""/></a> in a paragraph</p>"
     `;
 
-    expect(await processMdxRaw(input, "md")).toMatchInlineSnapshot(output);
-    expect(await processMdx(input, "mdx")).toMatchInlineSnapshot(output);
+    expect(await processRaw(input, "md")).toMatchInlineSnapshot(output);
+    expect(await process(input, "mdx")).toMatchInlineSnapshot(output);
   });
 
   // ******************************************
@@ -96,7 +96,7 @@ describe("reyhpe-image-hack, with MDX sources", () => {
       <a href="https://example.com"><img src="(image.png)" alt="^Caption"/></a>
     `;
 
-    expect(await processMdxRaw(input, "md")).toMatchInlineSnapshot(`
+    expect(await processRaw(input, "md")).toMatchInlineSnapshot(`
       "<p><a href="https://example.com"><img src="image.png" alt=""/></a>
       <a href="https://example.com"><img src="image.png" alt=""/></a></p>
       <a href="https://example.com"><figure><img src="image.png" alt="Caption"/><figcaption>Caption</figcaption></figure></a>
@@ -109,7 +109,7 @@ describe("reyhpe-image-hack, with MDX sources", () => {
       <a href="https://example.com"><figure><a href="image.png" target="_blank"><img src="image.png" alt="Caption"/></a><figcaption>Caption</figcaption></figure></a>"
     `);
 
-    expect(await processMdx(input, "mdx")).toMatchInlineSnapshot(`
+    expect(await process(input, "mdx")).toMatchInlineSnapshot(`
       "<p><a href="https://example.com"><img src="image.png" alt=""/></a>
       <a href="https://example.com"><img src="image.png" alt=""/></a></p>
       <a href="https://example.com"><figure><img src="image.png" alt="Caption"/><figcaption>Caption</figcaption></figure></a>
@@ -137,7 +137,7 @@ describe("reyhpe-image-hack, with MDX sources", () => {
       <figure><a href="https://example.com"><img src="(image.png)" alt=""/></a></figure>
     `;
 
-    expect(await processMdxRaw(input, "md")).toMatchInlineSnapshot(`
+    expect(await processRaw(input, "md")).toMatchInlineSnapshot(`
       "<a href="https://example.com">
         <figure><img src="image.png" alt=""/></figure>
       </a>
@@ -148,7 +148,7 @@ describe("reyhpe-image-hack, with MDX sources", () => {
       <figure><a href="https://example.com"><img src="image.png" alt=""/></a></figure>"
     `);
 
-    expect(await processMdx(input, "mdx")).toMatchInlineSnapshot(`
+    expect(await process(input, "mdx")).toMatchInlineSnapshot(`
       "<a href="https://example.com"><figure><img src="image.png" alt=""/></figure></a>
       <a href="https://example.com"><figure><a href="image.png" target="_blank"><img src="image.png" alt=""/></a></figure></a>
       <figure><a href="https://example.com"><img src="image.png" alt=""/></a></figure>
@@ -171,7 +171,7 @@ describe("reyhpe-image-hack, with MDX sources", () => {
       <figure><a href="https://example.com"><img src="(image.png)" alt="^Caption"/></a></figure>
     `;
 
-    expect(await processMdxRaw(input, "md")).toMatchInlineSnapshot(`
+    expect(await processRaw(input, "md")).toMatchInlineSnapshot(`
       "<a href="https://example.com">
         <figure><img src="image.png" alt="Caption"/><figcaption>Caption</figcaption></figure>
       </a>
@@ -182,7 +182,7 @@ describe("reyhpe-image-hack, with MDX sources", () => {
       <figure><a href="https://example.com"><figure><a href="image.png" target="_blank"><img src="image.png" alt="Caption"/></a><figcaption>Caption</figcaption></figure></a></figure>"
     `);
 
-    expect(await processMdx(input, "mdx")).toMatchInlineSnapshot(`
+    expect(await process(input, "mdx")).toMatchInlineSnapshot(`
       "<a href="https://example.com"><figure><img src="image.png" alt="Caption"/><figcaption>Caption</figcaption></figure></a>
       <a href="https://example.com"><figure><a href="image.png" target="_blank"><img src="image.png" alt="Caption"/></a><figcaption>Caption</figcaption></figure></a>
       <figure><a href="https://example.com"><figure><img src="image.png" alt="Caption"/><figcaption>Caption</figcaption></figure></a></figure>
@@ -212,8 +212,8 @@ describe("reyhpe-image-hack, with MDX sources", () => {
       <figure><a href="image.png" target="_blank"><img src="image.png" alt="Caption"/></a><figcaption>Caption</figcaption></figure>"
     `;
 
-    expect(await processMdxRaw(input, "md")).toMatchInlineSnapshot(output);
-    expect(await processMdx(input, "mdx")).toMatchInlineSnapshot(output);
+    expect(await processRaw(input, "md")).toMatchInlineSnapshot(output);
+    expect(await process(input, "mdx")).toMatchInlineSnapshot(output);
   });
 
   // ******************************************
@@ -239,11 +239,11 @@ describe("reyhpe-image-hack, with MDX sources", () => {
     `;
 
     expect(
-      await processMdxRaw(input, "md", { figureCaptionPosition: "above" }),
+      await processRaw(input, "md", { figureCaptionPosition: "above" }),
     ).toMatchInlineSnapshot(output);
 
     expect(
-      await processMdx(input, "mdx", { figureCaptionPosition: "above" }),
+      await process(input, "mdx", { figureCaptionPosition: "above" }),
     ).toMatchInlineSnapshot(output);
   });
 
@@ -272,8 +272,8 @@ describe("reyhpe-image-hack, with MDX sources", () => {
       <figure><img src="image.png" alt="Hello"/><figcaption>Hello</figcaption></figure>"
     `;
 
-    expect(await processMdxRaw(input, "md")).toMatchInlineSnapshot(output);
-    expect(await processMdx(input, "mdx")).toMatchInlineSnapshot(output);
+    expect(await processRaw(input, "md")).toMatchInlineSnapshot(output);
+    expect(await process(input, "mdx")).toMatchInlineSnapshot(output);
   });
 
   // ******************************************
@@ -310,8 +310,8 @@ describe("reyhpe-image-hack, with MDX sources", () => {
       <figure><video src="video.mp4"></video><figcaption>Hello</figcaption></figure>"
     `;
 
-    expect(await processMdxRaw(input, "md")).toMatchInlineSnapshot(output);
-    expect(await processMdx(input, "mdx")).toMatchInlineSnapshot(output);
+    expect(await processRaw(input, "md")).toMatchInlineSnapshot(output);
+    expect(await process(input, "mdx")).toMatchInlineSnapshot(output);
   });
 
   // ******************************************
@@ -348,8 +348,8 @@ describe("reyhpe-image-hack, with MDX sources", () => {
       <figure><audio src="audio.mp3"></audio><figcaption>Hello</figcaption></figure>"
     `;
 
-    expect(await processMdxRaw(input, "md")).toMatchInlineSnapshot(output);
-    expect(await processMdx(input, "mdx")).toMatchInlineSnapshot(output);
+    expect(await processRaw(input, "md")).toMatchInlineSnapshot(output);
+    expect(await process(input, "mdx")).toMatchInlineSnapshot(output);
   });
 
   // ******************************************
@@ -373,7 +373,7 @@ describe("reyhpe-image-hack, with MDX sources", () => {
       <audio src="audio.mp3" alt="" title="title > #audio-id .audio-class autoplay"></audio>
     `;
 
-    expect(await processMdxRaw(input, "md")).toMatchInlineSnapshot(`
+    expect(await processRaw(input, "md")).toMatchInlineSnapshot(`
       "<p><img src="image.png" alt="" title="title" style="width:2rem;height:1rem"/>
       <img src="image.png" alt="" title="title" style="width:2rem;height:1rem"/></p>
       <p><img src="image.png" alt="" width="400" height="300" loading="lazy"/>
@@ -388,7 +388,7 @@ describe("reyhpe-image-hack, with MDX sources", () => {
       <audio src="audio.mp3" alt="" title="title" id="audio-id" class="audio-class" autoplay=""></audio>"
     `);
 
-    expect(await processMdx(input, "mdx")).toMatchInlineSnapshot(`
+    expect(await process(input, "mdx")).toMatchInlineSnapshot(`
       "<p><img src="image.png" alt="" title="title" style="width:2rem;height:1rem"/></p>
       <img src="image.png" alt="" title="title" style="width:2rem;height:1rem"/>
       <p><img src="image.png" alt="" width="400" height="300" loading="lazy"/></p>
@@ -430,8 +430,8 @@ describe("reyhpe-image-hack, with MDX sources", () => {
       <img src="image.png" loading="lazy" title="title"/>"
     `;
 
-    expect(await processMdxRaw(inputMd, "md")).toMatchInlineSnapshot(output);
-    expect(await processMdx(inputMdx, "mdx")).toMatchInlineSnapshot(output);
+    expect(await processRaw(inputMd, "md")).toMatchInlineSnapshot(output);
+    expect(await process(inputMdx, "mdx")).toMatchInlineSnapshot(output);
   });
 
   // ******************************************
@@ -449,7 +449,7 @@ describe("reyhpe-image-hack, with MDX sources", () => {
       <img src={"[image.png]"} alt={"^Caption"}/>
     `;
 
-    expect(await processMdx(input, "mdx")).toMatchInlineSnapshot(`
+    expect(await process(input, "mdx")).toMatchInlineSnapshot(`
       "<img src="image.png"/>
       <img src="image.png" alt=""/>
       <figure><img src="image.png" alt="Alt"/></figure>
@@ -472,7 +472,7 @@ describe("reyhpe-image-hack, with MDX sources", () => {
       <video src={"video.mp4"} controls title={"title > controls=undefined"}/>
     `;
 
-    expect(await processMdx(input, "mdx")).toMatchInlineSnapshot(`
+    expect(await process(input, "mdx")).toMatchInlineSnapshot(`
       "<img src="image.png" class="ex1 new" alt="" title="title"/>
       <img src="image.png" class="ex1 ex2 new" alt="" title="title"/>
       <img src="image.png" loading="lazy" title="title" download=""/>
@@ -489,7 +489,7 @@ describe("reyhpe-image-hack, with MDX sources", () => {
       <img src="image.png" alt="^caption"/>
     `;
 
-    expect(await processMdx(input, "mdx", { enableMdxJsx: false })).toMatchInlineSnapshot(`
+    expect(await process(input, "mdx", { enableMdxJsx: false })).toMatchInlineSnapshot(`
       "<figure><img src="image.png" alt="caption"/><figcaption>caption</figcaption></figure>
       <p>
       <p><figure><img src="image.png" alt="caption"/><figcaption>caption</figcaption></figure></p></p>
@@ -506,12 +506,12 @@ describe("reyhpe-image-hack, with MDX sources", () => {
       <figure><a href="https://example.com"><img src="(image.png)" alt="^Caption"/></a></figure>
     `;
 
-    expect(await processMdxRaw(input, "md")).toMatchInlineSnapshot(`
+    expect(await processRaw(input, "md")).toMatchInlineSnapshot(`
       "<figure><a href="https://example.com"><figure><img src="image.png" alt="Caption"/><figcaption>Caption</figcaption></figure></a></figure>
       <figure><a href="https://example.com"><figure><a href="image.png" target="_blank"><img src="image.png" alt="Caption"/></a><figcaption>Caption</figcaption></figure></a></figure>"
     `);
 
-    expect(await processMdx(input, "mdx")).toMatchInlineSnapshot(`
+    expect(await process(input, "mdx")).toMatchInlineSnapshot(`
       "<figure><a href="https://example.com"><figure><img src="image.png" alt="Caption"/><figcaption>Caption</figcaption></figure></a></figure>
       <figure><a href="https://example.com"><figure><a href="image.png" target="_blank"><img src="image.png" alt="Caption"/></a><figcaption>Caption</figcaption></figure></a></figure>"
     `);
@@ -525,12 +525,12 @@ describe("reyhpe-image-hack, with MDX sources", () => {
       <p>![^caption](image.png)</p>
     `;
 
-    expect(await processMdxRaw(input, "md")).toMatchInlineSnapshot(`
+    expect(await processRaw(input, "md")).toMatchInlineSnapshot(`
       "<p>Hi</p>
       <p>![^caption](image.png)</p>"
     `);
 
-    expect(await processMdx(input, "mdx")).toMatchInlineSnapshot(`
+    expect(await process(input, "mdx")).toMatchInlineSnapshot(`
       "<p>Hi
       <p><figure><img src="image.png" alt="caption"/><figcaption>caption</figcaption></figure></p></p>"
     `);
