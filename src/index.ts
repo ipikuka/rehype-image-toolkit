@@ -1,7 +1,7 @@
 import type { Plugin } from "unified";
 
 import type { MdxJsxFlowElementHast, MdxJsxTextElementHast } from "mdast-util-mdx-jsx";
-import type { Element, Root, RootContent, Text, ElementContent } from "hast";
+import type { Element, Root, RootContent, Text, ElementContent, ElementData } from "hast";
 import { visit, type VisitorResult } from "unist-util-visit";
 import { visitParents } from "unist-util-visit-parents";
 import { whitespace } from "hast-util-whitespace";
@@ -208,7 +208,8 @@ const plugin: Plugin<[ImageToolkitOptions?], Root> = (options) => {
         return;
       }
 
-      node.data ??= {};
+      // Bypass declaration merging conflict requiring 'position' in ElementData
+      node.data ??= {} as ElementData;
 
       // Preparation part for adding figure and caption; also unwrapping **************
 
