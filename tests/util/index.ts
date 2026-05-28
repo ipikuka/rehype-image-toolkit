@@ -8,7 +8,7 @@ import rehypeRaw from "rehype-raw";
 import rehypeStringify from "rehype-stringify";
 import type { VFileCompatible, VFile } from "vfile";
 
-import plugin, { type ImageToolkitOptions } from "../../src";
+import plugin, { type ImageToolkitOptions } from "../../src/index.js";
 
 const compilerCreatorFromHtml = (options?: ImageToolkitOptions) =>
   unified().use(rehypeParse, { fragment: true }).use(plugin, options).use(rehypeStringify);

@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import dedent from "dedent";
 import * as prettier from "prettier";
 
-import { processHtml } from "./util";
+import { processHtml } from "./util/index.js";
 
 describe("reyhpe-image-hack, with html sources", () => {
   // *************************************

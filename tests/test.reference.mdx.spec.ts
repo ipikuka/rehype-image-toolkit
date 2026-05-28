@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import dedent from "dedent";
 
-import * as utils from "./util/reference.mdx";
+import * as utils from "./util/reference.mdx.js";
 
 // This test file is designed for getting result of mdx parse without plugin
 

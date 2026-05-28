@@ -7,7 +7,7 @@ import remarkFlexibleParagraphs from "remark-flexible-paragraphs";
 // for typing in MDXComponents
 import React from "react";
 
-import plugin, { type ImageToolkitOptions } from "../../src";
+import plugin, { type ImageToolkitOptions } from "../../src/index.js";
 
 export const processMdx = async (
   input: VFileCompatible,
@@ -24,9 +24,9 @@ export const processMdx = async (
       },
     },
     components: {
-      Image: (props) => <img {...props} />,
-      Video: (props) => <video {...props} />,
-      Audio: (props) => <audio {...props} />,
+      Image: (props: React.ImgHTMLAttributes<HTMLImageElement>) => <img {...props} />,
+      Video: (props: React.VideoHTMLAttributes<HTMLVideoElement>) => <video {...props} />,
+      Audio: (props: React.AudioHTMLAttributes<HTMLAudioElement>) => <audio {...props} />,
     },
   });
 
@@ -48,8 +48,9 @@ export const processMdxRaw = async (
       },
     },
     components: {
-      Image: (props) => <img {...props} />,
-      Video: (props) => <video {...props} />,
+      Image: (props: React.ImgHTMLAttributes<HTMLImageElement>) => <img {...props} />,
+      Video: (props: React.VideoHTMLAttributes<HTMLVideoElement>) => <video {...props} />,
+      Audio: (props: React.AudioHTMLAttributes<HTMLAudioElement>) => <audio {...props} />,
     },
   });
 

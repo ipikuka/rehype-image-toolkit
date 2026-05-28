@@ -17,7 +17,7 @@ export const processMdx = async (input: VFileCompatible, format: "md" | "mdx") =
       },
     },
     components: {
-      Image: (props) => <img {...props} />,
+      Image: (props: React.ImgHTMLAttributes<HTMLImageElement>) => <img {...props} />,
     },
   });
 
@@ -34,7 +34,7 @@ export const processMdxRaw = async (input: VFileCompatible, format: "md" | "mdx"
       },
     },
     components: {
-      Image: (props) => <img {...props} />,
+      Image: (props: React.ImgHTMLAttributes<HTMLImageElement>) => <img {...props} />,
     },
   });
 

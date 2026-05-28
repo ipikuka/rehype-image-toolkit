@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import dedent from "dedent";
 import * as prettier from "prettier";
 
-import { processMd, processMdRawFirst, processMdThird } from "./util/index";
+import { processMd, processMdRawFirst, processMdThird } from "./util/index.js";
 
 // TODO sync with the test for mdx
 describe("reyhpe-image-hack, with markdown sources", () => {

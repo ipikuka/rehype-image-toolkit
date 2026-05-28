@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import dedent from "dedent";
 // import * as prettier from "prettier";
 
-import { processMdx, processMdxRaw } from "./util/index.mdx";
+import { processMdx, processMdxRaw } from "./util/index.mdx.js";
 
 describe("reyhpe-image-hack, with MDX sources", () => {
   // ******************************************

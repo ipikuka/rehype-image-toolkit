@@ -5,6 +5,8 @@
     "module": "Node16",
     "moduleResolution": "Node16",
     "strict": true,
+    "jsx": "react-jsx", // for importing .jsx files in tests
+    "allowJs": true, // for importing .jsx files in tests
     "declaration": true,
     "declarationMap": true,
     "sourceMap": true,
@@ -12,5 +14,5 @@
     "outDir": "dist",
     "noImplicitReturns": true
   },
-  "include": ["src"]
+  "include": ["src", "tests"]
 }

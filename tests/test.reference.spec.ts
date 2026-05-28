@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import dedent from "dedent";
 
-import * as utils from "./util/reference";
+import * as utils from "./util/reference.js";
 
 // This test file is designed for getting result of remark/rehype parse without plugin
 
