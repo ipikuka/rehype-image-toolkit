@@ -7,6 +7,22 @@ import { processMd, processMdRawFirst, processMdThird } from "./util/index.js";
 // TODO sync with the test for mdx
 describe("reyhpe-image-toolkit, with markdown sources", () => {
   // ******************************************
+  it("handle basic props in title", async () => {
+    const input = dedent`
+      ![A diagram](./diagram.png "title > .my-class")
+
+      ![A diagram](./diagram.png "> .my-class")
+    `;
+
+    const html = String(await processMd(input));
+
+    expect(html).toMatchInlineSnapshot(`
+      "<p><img src="./diagram.png" alt="A diagram" title="title" class="my-class"></p>
+      <p><img src="./diagram.png" alt="A diagram" class="my-class"></p>"
+    `);
+  });
+
+  // ******************************************
   it("handle basic images and transformation to videos/audio", async () => {
     const input = dedent`
       ![]()

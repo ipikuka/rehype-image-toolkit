@@ -283,6 +283,11 @@ const plugin: Plugin<[ImageToolkitOptions?], Root> = (options) => {
       if (node.properties.title?.includes(">")) {
         const [title, directive] = node.properties.title.split(">").map((t) => t.trim());
         node.properties.title = title || undefined;
+        if (title) {
+          node.properties.title = title;
+        } else {
+          delete node.properties.title;
+        }
         node.data.directiveTitle = directive || undefined;
       }
 
