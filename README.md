@@ -294,6 +294,13 @@ You can use `px` or just number for example `320` or `320px`. The CSS units othe
 ![image alt](foo.jpg "> #id .class width=30px height=20px")
 ```
 
+**The greater operator (`>`) in curly braces does not start the directives**, since it belongs to an expression.
+
+```markdown
+![alt](image.png "{props.count > 3 ? 'many' : 'few'} > .classname")
+```
+Here, the title is `{props.count > 3 ? 'many' : 'few'}` and the directive is `.classname`. If you want to interpolate such expressions, you can use the plugin **[`recma-mdx-interpolate`](https://github.com/ipikuka/recma-mdx-interpolate)**.
+
 **There is a simple syntax for width and hight, using lowercase "x" character in the middle**.\
 *In this syntax, the pixel units should be a number, do not use `px`.*
 
@@ -334,6 +341,13 @@ will produce the same output below:
     <img src="http://example.com/image.png" alt="alt" title="title">
   </a>
 </p>
+```
+
+**The brackets or parentheses must cover the entire link.** Otherwise, they are considered as a part of the link.
+
+```markdown
+![alt](/image(1).png)   --> there is no autolink, the source is "/image(1).png"
+![alt]([/image(1).png]) --> there is an autolink to "/image(1).png"
 ```
 
 Wrapping the source attribute with brackets or parentheses produces mostly the same behavior/output, but only differs in case the image is wrapped in a `<figure>` element.

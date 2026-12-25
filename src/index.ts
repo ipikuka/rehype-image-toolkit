@@ -13,6 +13,7 @@ import {
   parseAltDirective,
   parseSrcDirective,
   parseSrcExtension,
+  splitTitle,
 } from "./utils/index.js";
 import {
   getMdxJsxAttribute,
@@ -281,7 +282,7 @@ const plugin: Plugin<[ImageToolkitOptions?], Root> = (options) => {
       // Preparation part for adding attributes utilizing title ************************
 
       if (node.properties.title?.includes(">")) {
-        const [title, directive] = node.properties.title.split(">").map((t) => t.trim());
+        const [title, directive] = splitTitle(node.properties.title);
         node.properties.title = title || undefined;
         if (title) {
           node.properties.title = title;
@@ -414,7 +415,7 @@ const plugin: Plugin<[ImageToolkitOptions?], Root> = (options) => {
           const titleValue = getMdxJsxAttributeValueString(titleAttribute);
 
           if (titleAttribute && titleValue?.includes(">")) {
-            const [title, directive] = titleValue.split(">").map((t) => t.trim());
+            const [title, directive] = splitTitle(titleValue);
 
             if (title) {
               titleAttribute.value = hasExpressionValueLiteral(titleAttribute)

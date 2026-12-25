@@ -38,14 +38,32 @@ export function parseAltDirective(alt: string): {
   };
 }
 
+/**
+ * Splits the title by the greater operator ">", but not by the one in curly braces,
+ * since it belongs to an expression, like "{props.count > 3 ? 'many' : 'few'} > .my-class"
+ */
+export function splitTitle(title: string): string[] {
+  // ">" is out of the curly braces if there is no "{" before it, or no "}" after it
+  return title.split(/(?<!\{[^{}]*)>|>(?![^{}]*\})/).map((t) => t.trim());
+}
+
 type ParseSrcResult = {
   src: string;
   isValidAutolink: boolean;
   wrapper: string | null;
 };
 
+// a malformed sequence like "%E0" can not be decoded, so keep the source as it is
+function safeDecodeURI(src: string): string {
+  try {
+    return decodeURI(src);
+  } catch {
+    return src;
+  }
+}
+
 export function parseSrcDirective(originalSrc: string): ParseSrcResult {
-  const decodedSrc = decodeURI(originalSrc);
+  const decodedSrc = safeDecodeURI(originalSrc);
 
   const httpsRegex = /^https?:\/\/[^/]+/i; // HTTP or HTTPS links
   const rootRelativeRegex = /^\/[^/]+/; // Root-relative links (e.g., /image.png)
@@ -53,12 +71,13 @@ export function parseSrcDirective(originalSrc: string): ParseSrcResult {
   const fileLinkRegex = /^[a-zA-Z0-9-_]+\.(png|jpe?g|gif|webp|svg)(?=[?#]|$)/i;
   const imageFileExtensionRegex = /\.(png|jpe?g|gif|webp|svg)(?=[?#]|$)/i; // Check if the source refers to an image (by file extension)
 
+  // The wrapper should cover the entire source; "image(1).png" or "{props.list[0]}" is not wrapped
   const SRC_WRAPPERS: {
     wrapper: "bracket" | "parenthesis";
     regex: RegExp;
   }[] = [
-    { wrapper: "bracket", regex: /\[.*\]/ },
-    { wrapper: "parenthesis", regex: /\(.*\)/ },
+    { wrapper: "bracket", regex: /^\[.*\]$/ },
+    { wrapper: "parenthesis", regex: /^\(.*\)$/ },
   ] as const;
 
   for (const { wrapper, regex } of SRC_WRAPPERS) {
